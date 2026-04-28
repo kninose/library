@@ -18,19 +18,19 @@ vector<int> TopologicalSort(vector<vector<int>> &graph) {
         for (const int nex : graph[pos]) indegree[nex]++;
     }
 
-    queue<int> pq;
+    queue<int> q;
     for (int i = 0; i < N; i++) {
-      if (indegree[i] == 0) pq.push(i);
+      if (indegree[i] == 0) q.push(i);
     }
 
     vector<int> ret;
-    while (!pq.empty()) {
-        int pos = pq.front();
-        pq.pop();
+    while (!q.empty()) {
+        int pos = q.front();
+        q.pop();
         ret.emplace_back(pos);
         for (const int &nex : graph[pos]) {
             indegree[nex]--;
-            if (indegree[nex] == 0) pq.push(nex);
+            if (indegree[nex] == 0) q.push(nex);
         }
     }
 
